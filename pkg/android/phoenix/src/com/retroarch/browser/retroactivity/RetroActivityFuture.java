@@ -147,7 +147,7 @@ public final class RetroActivityFuture extends RetroActivityCommon {
         inputGrabMouse(hasFocus);
       }
     } catch (Exception e) {
-      Log.w("[onWindowFocusChanged] exception thrown:", e.getMessage());
+      Log.w("RetroActivityFuture", "[onWindowFocusChanged] exception thrown: " + e.getMessage());
     }
   }
 
@@ -183,7 +183,7 @@ public final class RetroActivityFuture extends RetroActivityCommon {
             | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
         }
       } catch (Exception e) {
-        Log.w("[attemptToggleImmersiveMode] exception thrown:", e.getMessage());
+        Log.w("RetroActivityFuture", "[attemptToggleImmersiveMode] exception thrown: " + e.getMessage());
       }
     }
   }
@@ -198,7 +198,7 @@ public final class RetroActivityFuture extends RetroActivityCommon {
           mDecorView.releasePointerCapture();
         }
       } catch (Exception e) {
-        Log.w("[attemptTogglePointerCapture] exception thrown:", e.getMessage());
+        Log.w("RetroActivityFuture", "[attemptTogglePointerCapture] exception thrown: " + e.getMessage());
       }
     }
   }
@@ -215,7 +215,7 @@ public final class RetroActivityFuture extends RetroActivityCommon {
       } catch (NoSuchMethodException e) {
         // Extensions were not available so do nothing
       } catch (Exception e) {
-        Log.w("[attemptToggleNvidiaCursorVisibility] exception thrown:", e.getMessage());
+        Log.w("RetroActivityFuture", "[attemptToggleNvidiaCursorVisibility] exception thrown: " + e.getMessage());
       }
     }
   }

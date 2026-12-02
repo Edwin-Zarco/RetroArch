@@ -108,6 +108,8 @@ jobs:
           java-version: '25'      # latest LTS; sdkmanager needs 17+, Gradle gets JDK 8 in the next step
 
       - uses: android-actions/setup-android@v4
+        with:
+          log-accepted-android-sdk-licenses: false   # licenses are still accepted, just not printed
 
       - name: Install SDK packages and NDK r14b
         run: |

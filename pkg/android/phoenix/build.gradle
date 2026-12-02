@@ -101,7 +101,7 @@ android {
     main {
       manifest.srcFile 'AndroidManifest.xml'
       assets.srcDirs = ['assets']
-      java.srcDirs = ['src', '../phoenix-common/src', '../../../libretro-common/vfs/saf/src']
+      java.srcDirs = ['src', '../phoenix-common/src']  // SAF Java (API 19+/26 calls) is only used when HAVE_SAF is on
       jniLibs.srcDir '../phoenix-common/libs'
       jni.srcDirs = []
       res.srcDirs = ['res', '../phoenix-common/res']

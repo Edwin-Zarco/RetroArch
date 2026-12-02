@@ -665,13 +665,23 @@ public class RetroActivityCommon extends NativeActivity
   }
 
   public boolean isScreenReaderEnabled() {
-    AccessibilityManager accessibilityManager = (AccessibilityManager) getSystemService(ACCESSIBILITY_SERVICE);
-    boolean isAccessibilityEnabled = accessibilityManager.isEnabled();
-    boolean isExploreByTouchEnabled = accessibilityManager.isTouchExplorationEnabled();
-    return isAccessibilityEnabled && isExploreByTouchEnabled;
+    // isTouchExplorationEnabled() only exists on API 14+. Native code calls this
+    // during config load, so on older devices (e.g. Android 2.3) calling it would
+    // throw NoSuchMethodError at startup. Those devices have no touch-exploration
+    // screen reader, so report false.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.ICE_CREAM_SANDWICH) {
+      AccessibilityManager accessibilityManager = (AccessibilityManager) getSystemService(ACCESSIBILITY_SERVICE);
+      boolean isAccessibilityEnabled = accessibilityManager.isEnabled();
+      boolean isExploreByTouchEnabled = accessibilityManager.isTouchExplorationEnabled();
+      return isAccessibilityEnabled && isExploreByTouchEnabled;
+    }
+    return false;
   }
 
   public void accessibilitySpeak(String message) {
-    getWindow().getDecorView().announceForAccessibility(message);
+    // announceForAccessibility() needs API 16+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+      getWindow().getDecorView().announceForAccessibility(message);
+    }
   }
 }

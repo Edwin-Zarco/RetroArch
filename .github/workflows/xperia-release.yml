@@ -113,7 +113,10 @@ jobs:
 
       - name: Install SDK packages and NDK r14b
         run: |
-          yes | sdkmanager "platforms;android-30" "build-tools;30.0.3"
+          # Android CLI replaces the deprecated sdkmanager (package paths use "/" not ";").
+          # sdkmanager stays only as a fallback in case the new command rejects a path.
+          android sdk install platforms/android-30 build-tools/30.0.3 \
+            || yes | sdkmanager "platforms;android-30" "build-tools;30.0.3"
           curl -fsSL -o "$RUNNER_TEMP/ndk.zip" https://dl.google.com/android/repository/android-ndk-r14b-linux-x86_64.zip
           unzip -q "$RUNNER_TEMP/ndk.zip" -d "$RUNNER_TEMP/ndk"
           # build.gradle asks for ndkVersion 14.1.3816874, which Gradle looks up under $ANDROID_HOME/ndk/
